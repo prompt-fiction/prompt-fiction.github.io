@@ -1,0 +1,45 @@
+---
+import { SITE_TITLE, href } from '../site';
+
+interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+---
+<div class:list={['strip', { 'strip-home': home }]}>
+  {!home && <a class="brand" href={href()}>{SITE_TITLE}</a>}
+  <nav aria-label="Navigation principale">
+    <a href={href('a-propos/')}>À propos</a>
+    <button type="button" class="theme" id="theme-toggle" aria-label="Changer de thème" hidden>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" /></svg>
+    </button>
+  </nav>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const current = () => root.dataset.theme ?? (systemDark.matches ? 'dark' : 'light');
+
+  const refresh = () => {
+    const dark = current() === 'dark';
+    button.dataset.current = dark ? 'dark' : 'light';
+    button.setAttribute('aria-label', dark ? 'Passer en mode clair' : 'Passer en mode sombre');
+  };
+
+  button.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    refresh();
+  });
+
+  systemDark.addEventListener('change', refresh);
+  refresh();
+  button.hidden = false;
+</script>

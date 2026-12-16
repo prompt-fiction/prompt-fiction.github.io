@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site';
+---
+<Base title="Page introuvable">
+  <main class="page">
+    <article>
+      <h1>Page introuvable</h1>
+      <p class="lede">Cette page n’existe pas. Un agent vous en aurait sans doute inventé une.</p>
+      <p><a href={href()}>Revenir aux articles</a></p>
+    </article>
+  </main>
+</Base>
