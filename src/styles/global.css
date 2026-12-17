@@ -82,3 +82,4 @@ article > h1 { font-size: clamp(2rem, 7vw, 3.1rem); }
 @media (max-width: 21.5rem) {
   .strip .brand .logo { display: none; }
 }
+.prose .note { color: var(--muted); font-size: 0.95rem; margin-top: 3rem; }

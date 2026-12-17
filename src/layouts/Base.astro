@@ -56,5 +56,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <a href={href('rss.xml', lang)}>{t.rss}</a>
       <p>{t.tagline}</p>
     </footer>
+    {import.meta.env.PROD && <script is:inline async data-goatcounter="https://prompt-fiction.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>}
   </body>
 </html>
