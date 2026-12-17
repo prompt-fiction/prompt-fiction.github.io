@@ -1,0 +1,9 @@
+---
+import Article from '../../../layouts/Article.astro';
+import { getPostPaths } from '../../../site';
+
+export const getStaticPaths = () => getPostPaths('en');
+
+const { post, alternate } = Astro.props;
+---
+<Article post={post} alternate={alternate} />

@@ -1,0 +1,23 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import Meta from './Meta.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  alternate?: string;
+}
+
+const { post, alternate } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description} type="article" lang={post.data.lang} alternate={alternate}>
+  <main class="page">
+    <article>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      <Meta post={post} />
+      <div class="prose"><Content /></div>
+    </article>
+  </main>
+</Base>

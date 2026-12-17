@@ -15,8 +15,11 @@ Ajouter un fichier `.md` dans `src/content/blog/`. Le nom du fichier devient l'a
     description: "Une phrase de présentation."
     pubDate: 2026-12-16
     draft: true
+    lang: fr
+    translation: nom-du-fichier-de-l-autre-langue
     ---
 
+`lang` vaut `fr` par défaut. `translation` est facultatif et relie les deux versions d'un même article.
 Un brouillon (`draft: true`) s'affiche en local et n'est jamais inclus dans la version publiée.
 Passer à `draft: false` pour le publier.
 

@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TEXTS, formatDate, readingTime } from '../site';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { data, body } = Astro.props.post;
+const t = TEXTS[data.lang];
+---
+<p class="meta">
+  <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate, data.lang)}</time>,{' '}
+  {readingTime(body)} {t.reading}
+  {data.draft && <span class="draft">{t.draft}</span>}
+</p>

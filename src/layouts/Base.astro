@@ -4,21 +4,25 @@ import '@fontsource-variable/literata';
 import '@fontsource-variable/literata/wght-italic.css';
 import '../styles/global.css';
 import Header from './Header.astro';
-import { SITE_TITLE, SITE_TAGLINE, href } from '../site';
+import { SITE_TITLE, TEXTS, aboutHref, href, otherLang, type Lang } from '../site';
 
 interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
   home?: boolean;
+  lang?: Lang;
+  alternate?: string;
 }
 
-const { title, description = SITE_TAGLINE, type = 'website', home = false } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} | ${SITE_TAGLINE}`;
+const { title, type = 'website', home = false, lang = 'fr', alternate } = Astro.props;
+const t = TEXTS[lang];
+const { description = t.tagline } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} | ${t.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,24 +35,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternate && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {alternate && <link rel="alternate" hreflang={otherLang(lang)} href={new URL(alternate, Astro.site)} />}
     <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
-    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={href('rss.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={href('rss.xml', lang)} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE_TITLE} />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={t.locale.replace('-', '_')} />
     <meta property="og:title" content={title ?? SITE_TITLE} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
   </head>
   <body>
-    <Header home={home} />
+    <Header home={home} lang={lang} alternate={alternate} />
     <slot />
     <footer class="footer">
-      <a href={href()}>Tous les articles</a>
-      <a href={href('a-propos/')}>À propos</a>
-      <a href={href('rss.xml')}>Flux RSS</a>
-      <p>{SITE_TAGLINE}</p>
+      <a href={href('', lang)}>{t.allPosts}</a>
+      <a href={aboutHref(lang)}>{t.about}</a>
+      <a href={href('rss.xml', lang)}>{t.rss}</a>
+      <p>{t.tagline}</p>
     </footer>
   </body>
 </html>

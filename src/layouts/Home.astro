@@ -1,0 +1,38 @@
+---
+import Base from './Base.astro';
+import Duo from './Duo.astro';
+import Meta from './Meta.astro';
+import { SITE_TITLE, TEXTS, getPosts, href, otherLang, type Lang } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+---
+<Base home lang={lang} alternate={href('', otherLang(lang))}>
+  <header class="cover">
+    <div class="cover-inner">
+      <h1>{SITE_TITLE}</h1>
+      <div class="cover-foot">
+        <p lang="en">Personality goes a long way.</p>
+        <Duo />
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    {posts.length === 0 && <p>{TEXTS[lang].empty}</p>}
+    <ul class="posts">
+      {posts.map((post) => (
+        <li>
+          <a href={href(`articles/${post.id}/`, lang)}>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+          </a>
+          <Meta post={post} />
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

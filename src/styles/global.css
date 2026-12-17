@@ -31,13 +31,20 @@ h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.12; text-
 .page { padding-block: 3.5rem; }
 
 .cover { padding-block: clamp(1.5rem, 5vw, 3rem) 0; }
-.cover-inner { border-bottom: 1px solid var(--rule); padding-bottom: 2.5rem; }
+.cover-inner { border-bottom: 1px solid var(--rule); }
+.cover-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0 2rem; }
+.duo { display: block; width: min(100%, 19rem); margin: 1.2rem 0 0 auto; }
+.duo-light { fill: #fff; }
+.duo-dark { fill: #111; }
 .cover h1 { font-size: clamp(2.6rem, 10vw, 4.2rem); line-height: 1; }
-.cover p { color: var(--muted); font-size: 1.2rem; margin: 1rem 0 0; }
+.cover p { color: var(--muted); font-size: 1.2rem; margin: 1rem 0 auto; }
 
 .strip { width: min(100% - 2.5rem, 42rem); margin-inline: auto; padding-block: 1.2rem; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.strip-home { border-bottom: 0; justify-content: flex-end; }
-.strip .brand { font: 400 1.25rem/1.2 var(--display); text-decoration: none; }
+.strip-home { border-bottom: 0; }
+.strip-home .logo { width: 2.75rem; height: 2.75rem; }
+.logo { width: 1.75rem; height: 1.75rem; flex: none; }
+.strip .brand { display: flex; align-items: center; gap: 0.5rem; font: 400 1.25rem/1.2 var(--display); text-decoration: none; }
+.strip a { white-space: nowrap; }
 .strip nav { display: flex; align-items: center; gap: 0.8rem; font-size: 1rem; }
 .theme { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.7rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .theme[hidden], .theme[data-current='dark'] .moon, .theme[data-current='light'] .sun { display: none; }
@@ -65,3 +72,13 @@ article > h1 { font-size: clamp(2rem, 7vw, 3.1rem); }
 
 .footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 3rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.95rem; }
 .footer p { margin: 0 0 0 auto; color: var(--muted); font-style: italic; }
+
+@media (max-width: 26rem) {
+  .strip { gap: 0.5rem; }
+  .strip .brand { font-size: 1rem; gap: 0.4rem; }
+  .strip .brand .logo { width: 1.4rem; height: 1.4rem; }
+  .strip nav { gap: 0.6rem; font-size: 0.95rem; }
+}
+@media (max-width: 21.5rem) {
+  .strip .brand .logo { display: none; }
+}

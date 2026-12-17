@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { aboutHref } from '../site';
 ---
-<Base title="À propos" description="Ce qu’on trouve sur Prompt Fiction, et pourquoi.">
+<Base title="À propos" description="Ce qu’on trouve sur Prompt Fiction, et pourquoi." alternate={aboutHref('en')}>
   <main class="page">
     <article>
       <h1>À propos</h1>
