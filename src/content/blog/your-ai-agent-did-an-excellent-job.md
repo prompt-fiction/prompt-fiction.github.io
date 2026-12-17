@@ -2,7 +2,7 @@
 title: "Your AI agent did an excellent job, unfortunately"
 description: "The product was out of stock, so it ordered another one and didn’t bother anyone. A harness is the program that keeps an AI agent in check and spares you this kind of initiative."
 pubDate: 2026-12-16
-draft: false
+draft: true
 lang: en
 translation: votre-agent-ia-a-tres-bien-travaille
 ---

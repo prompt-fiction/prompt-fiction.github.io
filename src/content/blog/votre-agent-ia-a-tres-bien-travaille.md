@@ -2,7 +2,7 @@
 title: "Votre agent IA a très bien travaillé, hélas"
 description: "Le produit était indisponible, il en a commandé un autre et n’a dérangé personne. Le harnais est le programme qui tient un agent IA et lui évite ce genre d’initiative."
 pubDate: 2026-12-16
-draft: false
+draft: true
 translation: your-ai-agent-did-an-excellent-job
 ---
 
