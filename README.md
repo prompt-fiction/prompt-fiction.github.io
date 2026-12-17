@@ -23,6 +23,13 @@ Ajouter un fichier `.md` dans `src/content/blog/`. Le nom du fichier devient l'a
 Un brouillon (`draft: true`) s'affiche en local et n'est jamais inclus dans la version publiée.
 Passer à `draft: false` pour le publier.
 
+## Images d'aperçu
+
+    npm run og
+
+À lancer sur la machine (Google Chrome nécessaire) après un nouvel article ou un changement de titre. Les images vont dans
+`public/og/` ; sans image, l'article utilise celle du blog.
+
 ## Publier
 
 Chaque envoi sur `main` met à jour https://prompt-fiction.github.io.

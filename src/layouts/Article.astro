@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import Meta from './Meta.astro';
@@ -10,8 +11,9 @@ interface Props {
 
 const { post, alternate } = Astro.props;
 const { Content } = await render(post);
+const image = existsSync(`public/og/${post.id}.png`) ? post.id : undefined;
 ---
-<Base title={post.data.title} description={post.data.description} type="article" lang={post.data.lang} alternate={alternate}>
+<Base title={post.data.title} description={post.data.description} type="article" lang={post.data.lang} alternate={alternate} image={image}>
   <main class="page">
     <article>
       <h1>{post.data.title}</h1>

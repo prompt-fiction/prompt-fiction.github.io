@@ -13,9 +13,10 @@ interface Props {
   home?: boolean;
   lang?: Lang;
   alternate?: string;
+  image?: string;
 }
 
-const { title, type = 'website', home = false, lang = 'fr', alternate } = Astro.props;
+const { title, type = 'website', home = false, lang = 'fr', alternate, image = 'default' } = Astro.props;
 const t = TEXTS[lang];
 const { description = t.tagline } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} | ${t.tagline}`;
@@ -45,7 +46,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title ?? SITE_TITLE} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL(href(`og/${image}.png`), Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ?? SITE_TITLE} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <Header home={home} lang={lang} alternate={alternate} />
