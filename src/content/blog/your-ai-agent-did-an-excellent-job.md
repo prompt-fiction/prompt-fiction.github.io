@@ -19,7 +19,7 @@ You could wait for the next model to be better, and it probably will be. But a l
 
 Consumer assistants have one too. Since it has to suit someone planning a holiday as well as someone reviewing a contract, it remains fairly accommodating. A specialised harness only supervises one task, and can therefore afford to be considerably fussier.
 
-It is tempting to settle the matter by writing "never invent a locator" in the model's instructions. This is a good idea, and the model will comply most of the time. The trouble is that a single exception is enough to ruin a test for months. The harness can therefore keep track of what the agent has actually seen on the page, and refuse any action aimed at anything else. The agent is free to disagree, but it will have to pick a button that exists.
+It is tempting to settle the matter by writing "never invent a locator" in the model's instructions. This is a good idea, and the model will comply most of the time. The trouble is that a single exception is enough to ruin a test for months. The harness, on the other hand, can check. It keeps a list of the buttons actually present on the page and, if the agent tries to click one that isn't on it, it refuses. The agent is free to disagree, but it will have to pick one that exists.
 
 That leaves the division of labour. The harness can easily check that a locator matches only one button. The model is better placed to guess that a price will change, whereas an "Add to basket" button will probably keep its name. It also needs an official way to deliver bad news, otherwise it will arrange for the news to be good. A maximum budget completes the picture, since a lost agent can go round in circles with admirable patience, and every lap is billed.
 
